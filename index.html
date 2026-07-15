@@ -1,0 +1,2353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyAtrium - All-in-One Learning Platform</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎓</text></svg>">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loading-content">
+            <div class="loading-logo">
+                <div class="logo-circle">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <h1>StudyAtrium</h1>
+            </div>
+            <div class="loading-spinner"></div>
+            <p>Initializing your learning platform...</p>
+        </div>
+    </div>
+
+    <!-- Main App Container -->
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <a href="#home" class="sidebar-logo">
+                    <div class="logo-circle">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <span>StudyAtrium</span>
+                </a>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <h5>Dashboard</h5>
+                    <a href="#home" class="nav-link active" data-section="home">
+                        <i class="fas fa-home"></i>
+                        <span>Home</span>
+                    </a>
+                    <a href="#calendar" class="nav-link" data-section="calendar">
+                        <i class="fas fa-calendar-alt"></i>
+                        <span>Calendar</span>
+                    </a>
+                    <a href="#classes" class="nav-link" data-section="classes">
+                        <i class="fas fa-users"></i>
+                        <span>My Classes</span>
+                    </a>
+                </div>
+                
+                <div class="nav-section">
+                    <h5>Learning Tools</h5>
+                    <a href="#teacherHub" class="nav-link" data-section="teacherHub">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                        <span>Teacher Hub</span>
+                    </a>
+                    <a href="#studentHub" class="nav-link" data-section="studentHub">
+                        <i class="fas fa-user-graduate"></i>
+                        <span>Student Hub</span>
+                    </a>
+                    <a href="#books" class="nav-link" data-section="books">
+                        <i class="fas fa-book"></i>
+                        <span>E-Library</span>
+                    </a>
+                    <a href="#assignments" class="nav-link" data-section="assignments">
+                        <i class="fas fa-tasks"></i>
+                        <span>Assignments</span>
+                    </a>
+                </div>
+                
+                <div class="nav-section">
+                    <h5>Support</h5>
+                    <a href="#helpCenter" class="nav-link" data-section="helpCenter">
+                        <i class="fas fa-question-circle"></i>
+                        <span>Help Center</span>
+                    </a>
+                </div>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <button class="btn-logout" id="logoutBtn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Navigation -->
+            <nav class="top-nav">
+                <div class="nav-container">
+                    <button class="mobile-toggle" id="mobileToggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    
+                    <div class="nav-search">
+                        <div class="search-container">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="globalSearch" placeholder="Search lessons, assignments, or resources...">
+                            <div class="search-results" id="searchResults"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="nav-auth">
+                        <button class="btn-login-top" id="loginBtn">
+                            <i class="fas fa-sign-in-alt"></i>
+                            <span>Login</span>
+                        </button>
+                    </div>
+                    
+                    <div class="nav-actions">
+                        <div class="user-dropdown">
+                            <button class="user-dropdown-toggle" id="userDropdownToggle">
+                                <i class="fas fa-user"></i>
+                                <span>User</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </button>
+                            <div class="user-dropdown-menu" id="userDropdownMenu">
+                                <a href="#profile" class="dropdown-item">
+                                    <i class="fas fa-user"></i>
+                                    <span>My Profile</span>
+                                </a>
+                                <a href="#helpCenter" class="dropdown-item">
+                                    <i class="fas fa-question-circle"></i>
+                                    <span>Help Center</span>
+                                </a>
+                                <div class="dropdown-divider"></div>
+                                <button class="dropdown-item" id="dropdownLogout">
+                                    <i class="fas fa-sign-out-alt"></i>
+                                    <span>Logout</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+
+            <!-- Content Area -->
+            <div class="content-area">
+                <!-- Hero Section -->
+                <section class="hero-section" id="home">
+                    <div class="hero-overlay"></div>
+                    <div class="hero-content">
+                        <div class="hero-text">
+                            <h1 class="hero-title">Simplify Teaching with StudyAtrium</h1>
+                            <p class="hero-subtitle">An interactive learning platform universally designed for students, teachers, and families. Create, share, and celebrate learning in one intuitive space.</p>
+                            <div class="hero-buttons">
+                                <a href="#teacherHub" class="btn btn-primary btn-large">
+                                    <i class="fas fa-chalkboard-teacher"></i>
+                                    Teacher Hub
+                                </a>
+                                <a href="#studentHub" class="btn btn-secondary btn-large">
+                                    <i class="fas fa-user-graduate"></i>
+                                    Student Hub
+                                </a>
+                                <a href="#helpCenter" class="btn btn-teal btn-large">
+                                    <i class="fas fa-question-circle"></i>
+                                    Get Help
+                                </a>
+                            </div>
+                        </div>
+                        <div class="hero-visual">
+                            <div class="learning-loop">
+                                <div class="loop-center">
+                                    <div class="loop-icon">
+                                        <i class="fas fa-graduation-cap"></i>
+                                     </div>
+                                    <span>Learning Loop</span>
+                                 </div>
+                                <div class="loop-item loop-teacher">
+                                    <div class="loop-icon">
+                                        <i class="fas fa-chalkboard-teacher"></i>
+                                     </div>
+                                    <span>Teachers</span>
+                                </div>
+                                <div class="loop-item loop-student">
+                                    <div class="loop-icon">
+                                        <i class="fas fa-user-graduate"></i>
+                                     </div>
+                                    <span>Students</span>
+                                </div>
+                            
+                                <div class="loop-connector"></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Dashboard Cards -->
+                <section class="dashboard-section">
+                    <div class="section-header">
+                        <h2>Your Learning Dashboard</h2>
+                        <p>Access all your educational tools and resources in one place</p>
+                    </div>
+                    
+                    <div class="dashboard-grid">
+                        <!-- Teacher Console Card -->
+                        <div class="dashboard-card card-teacher">
+                            <div class="card-header">
+                                <div class="card-icon">
+                                    <i class="fas fa-chalkboard-teacher"></i>
+                                </div>
+                                <div>
+                                    <h3>Teacher Console</h3>
+                                    <p class="card-status">Active • 24 Students</p>
+                                </div>
+                            </div>
+                            <div class="card-image">
+                                <img src="https://images.unsplash.com/photo-1562774053-701939374585?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Teacher Console">
+                            </div>
+                            <p class="card-description">Manage classroom schedules, guide submissions, and communicate with parents effectively.</p>
+                            <div class="card-actions">
+                                <button class="btn btn-teal" id="enterTeacherConsole">
+                                    <i class="fas fa-arrow-right"></i>
+                                    Enter Console
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Student Hub Card -->
+                        <div class="dashboard-card card-student">
+                            <div class="card-header">
+                                <div class="card-icon">
+                                    <i class="fas fa-user-graduate"></i>
+                                </div>
+                                <div>
+                                    <h3>Student Hub</h3>
+                                    <p class="card-status">3 Active Courses</p>
+                                </div>
+                            </div>
+                            <div class="card-image">
+                                <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?q=80&w=500&auto=format&fit=crop" alt="Student Hub">
+                            </div>
+                            <p class="card-description">View active courses, check deadlines, and access personal study resources.</p>
+                            <div class="card-actions">
+                                <button class="btn btn-green" id="viewStudentHub">
+                                    <i class="fas fa-arrow-right"></i>
+                                    View Hub
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- E-Library -->
+                        <div class="dashboard-card card-library">
+                            <div class="card-header">
+                                <div class="card-icon">
+                                    <i class="fas fa-book"></i>
+                                </div>
+                                <div>
+                                    <h3>Digital E-Library</h3>
+                                    <p class="card-status">1,250+ Resources</p>
+                                </div>
+                            </div>
+                            <div class="card-image">
+                                <img src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="E-Library">
+                            </div>
+                            <p class="card-description">Access thousands of e-books, research journals, and educational videos.</p>
+                            <div class="card-actions">
+                                <button class="btn btn-blue" id="browseLibrary">
+                                    <i class="fas fa-arrow-right"></i>
+                                    Browse Books
+                                </button>
+                            </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Classes Section -->
+                <section class="classes-section" id="classes">
+                    <div class="module-header">
+                        <div class="header-content">
+                            <div class="header-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div>
+                                <h2>My Classes</h2>
+                                <p>Manage and access all your classes</p>
+                            </div>
+                        </div>
+                        <div class="header-actions">
+                            <button class="btn btn-teal" id="joinClassBtn">
+                                <i class="fas fa-plus"></i>
+                                Join Class
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="classes-grid">
+                        <div class="class-card">
+                            <div class="class-header">
+                                <div class="class-icon math">
+                                    <i class="fas fa-calculator"></i>
+                                </div>
+                                <div class="class-info">
+                                    <h3>Mathematics 101</h3>
+                                    <p class="class-meta">Algebra • Grade 10 • 24 students</p>
+                                    <p class="class-teacher">Dr. Sarah Johnson</p>
+                                </div>
+                                <div class="class-status active">Active</div>
+                            </div>
+                            <div class="class-description">
+                                <p>Introduction to algebraic concepts, equations, and problem-solving techniques.</p>
+                            </div>
+                            <div class="class-schedule">
+                                <div class="schedule-item">
+                                    <i class="fas fa-calendar-day"></i>
+                                    <span>Mon, Wed, Fri</span>
+                                </div>
+                                <div class="schedule-item">
+                                    <i class="fas fa-clock"></i>
+                                    <span>9:00 AM - 10:30 AM</span>
+                                </div>
+                            </div>
+                            <div class="class-actions">
+                                <button class="btn btn-outline btn-small enter-class">
+                                    <i class="fas fa-door-open"></i>
+                                    Enter Class
+                                </button>
+                                <button class="btn btn-secondary btn-small view-assignments">
+                                    <i class="fas fa-tasks"></i>
+                                    Assignments
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="class-card">
+                            <div class="class-header">
+                                <div class="class-icon science">
+                                    <i class="fas fa-flask"></i>
+                                </div>
+                                <div class="class-info">
+                                    <h3>Science Discovery</h3>
+                                    <p class="class-meta">Physics • Grade 11 • 18 students</p>
+                                    <p class="class-teacher">Prof. Michael Chen</p>
+                                </div>
+                                <div class="class-status active">Active</div>
+                            </div>
+                            <div class="class-description">
+                                <p>Explore fundamental physics concepts including motion, energy, and thermodynamics.</p>
+                            </div>
+                            <div class="class-schedule">
+                                <div class="schedule-item">
+                                    <i class="fas fa-calendar-day"></i>
+                                    <span>Tue, Thu</span>
+                                </div>
+                                <div class="schedule-item">
+                                    <i class="fas fa-clock"></i>
+                                    <span>1:00 PM - 2:30 PM</span>
+                                </div>
+                            </div>
+                            <div class="class-actions">
+                                <button class="btn btn-outline btn-small enter-class">
+                                    <i class="fas fa-door-open"></i>
+                                    Enter Class
+                                </button>
+                                <button class="btn btn-secondary btn-small view-assignments">
+                                    <i class="fas fa-tasks"></i>
+                                    Assignments
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="class-card">
+                            <div class="class-header">
+                                <div class="class-icon english">
+                                    <i class="fas fa-book"></i>
+                                </div>
+                                <div class="class-info">
+                                    <h3>Literature & Composition</h3>
+                                    <p class="class-meta">English • Grade 12 • 22 students</p>
+                                    <p class="class-teacher">Ms. Emily Watson</p>
+                                </div>
+                                <div class="class-status upcoming">Starts Jan 20</div>
+                            </div>
+                            <div class="class-description">
+                                <p>Advanced literature analysis and composition writing skills development.</p>
+                            </div>
+                            <div class="class-schedule">
+                                <div class="schedule-item">
+                                    <i class="fas fa-calendar-day"></i>
+                                    <span>Mon, Wed</span>
+                                </div>
+                                <div class="schedule-item">
+                                    <i class="fas fa-clock"></i>
+                                    <span>10:45 AM - 12:15 PM</span>
+                                </div>
+                            </div>
+                            <div class="class-actions">
+                                <button class="btn btn-outline btn-small join-class">
+                                    <i class="fas fa-user-plus"></i>
+                                    Join Now
+                                </button>
+                                <button class="btn btn-secondary btn-small view-syllabus">
+                                    <i class="fas fa-file-alt"></i>
+                                    Syllabus
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="class-card">
+                            <div class="class-header">
+                                <div class="class-icon computer">
+                                    <i class="fas fa-laptop-code"></i>
+                                </div>
+                                <div class="class-info">
+                                    <h3>Computer Science Basics</h3>
+                                    <p class="class-meta">Programming • All Levels • 30 students</p>
+                                    <p class="class-teacher">Mr. Alex Rodriguez</p>
+                                </div>
+                                <div class="class-status ongoing">Ongoing</div>
+                            </div>
+                            <div class="class-description">
+                                <p>Introduction to programming concepts using Python and computational thinking.</p>
+                            </div>
+                            <div class="class-schedule">
+                                <div class="schedule-item">
+                                    <i class="fas fa-calendar-day"></i>
+                                    <span>Flexible Schedule</span>
+                                </div>
+                                <div class="schedule-item">
+                                    <i class="fas fa-clock"></i>
+                                    <span>Self-paced Learning</span>
+                                </div>
+                            </div>
+                            <div class="class-actions">
+                                <button class="btn btn-outline btn-small enter-class">
+                                    <i class="fas fa-door-open"></i>
+                                    Continue
+                                </button>
+                                <button class="btn btn-secondary btn-small view-progress">
+                                    <i class="fas fa-chart-line"></i>
+                                    Progress
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+
+                <!-- Teacher Hub Module -->
+                <section class="teacher-hub" id="teacherHub">
+                    <div class="module-header">
+                        <div class="header-content">
+                            <div class="header-icon">
+                                <i class="fas fa-chalkboard-teacher"></i>
+                            </div>
+                            <div>
+                                <h2>Teacher Hub</h2>
+                                <p>Tools and resources for effective teaching</p>
+                            </div>
+                        </div>
+                        <div class="header-actions">
+                            <button class="btn btn-teal" id="createLessonBtn">
+                                <i class="fas fa-plus"></i>
+                                Create Lesson
+                            </button>
+                            <button class="btn btn-outline" id="viewAllToolsBtn">
+                                <i class="fas fa-list"></i>
+                                View All Tools
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="teacher-hub-content">
+                        <!-- Tool Selection -->
+                       <div class="tool-selection" id="toolSelection">
+                            <div class="hub-grid">
+                                <div class="hub-tool" id="createAssignmentTool">
+                                    <div class="tool-icon">
+                                        <i class="fas fa-tasks"></i>
+                                    </div>
+                                    <h4>Create Assignment</h4>
+                                    <p>Design and distribute assignments with multimedia support</p>
+                                    <button class="btn btn-outline btn-small open-tool-btn" data-tool="assignment">
+                                        Try Now
+                                    </button>
+                                </div>
+                                
+                                <div class="hub-tool" id="gradeSubmissionsTool">
+                                    <div class="tool-icon">
+                                        <i class="fas fa-check-circle"></i>
+                                    </div>
+                                    <h4>Grade Submissions</h4>
+                                    <p>Review and grade student work with feedback tools</p>
+                                    <button class="btn btn-outline btn-small open-tool-btn" data-tool="grading">
+                                        Try Now
+                                    </button>
+                                </div>
+                                
+                                <div class="hub-tool" id="classAnalyticsTool">
+                                    <div class="tool-icon">
+                                        <i class="fas fa-chart-bar"></i>
+                                    </div>
+                                    <h4>Class Analytics</h4>
+                                    <p>Track student progress and identify learning gaps</p>
+                                    <button class="btn btn-outline btn-small open-tool-btn" data-tool="analytics">
+                                        Try Now
+                                    </button>
+                                </div>
+                                
+                                <div class="hub-tool" id="parentCommunicationTool">
+                                    <div class="tool-icon">
+                                        <i class="fas fa-comments"></i>
+                                    </div>
+                                    <h4>Parent Communication</h4>
+                                    <p>Connect with parents and share student progress</p>
+                                    <button class="btn btn-outline btn-small open-tool-btn" data-tool="parentComm">
+                                        Try Now
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Tool Interfaces -->
+                        <div class="tool-interface" id="toolInterface" style="display: none;">
+                            <div class="tool-header">
+                                <button class="btn btn-outline btn-small" id="backToToolsBtn">
+                                    <i class="fas fa-arrow-left"></i>
+                                    Back to Tools
+                                </button>
+                                <h3 id="currentToolTitle">Tool Interface</h3>
+                            </div>
+                            
+                            <!-- Assignment Creation Tool -->
+                            <div class="tool-content" id="assignmentTool" style="display: none;">
+                                <div class="tool-form">
+                                    <div class="form-group">
+                                        <label for="assignmentTitle">Assignment Title</label>
+                                        <input type="text" id="assignmentTitle" placeholder="Enter assignment title">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="assignmentClass">Select Class</label>
+                                        <select id="assignmentClass">
+                                            <option value="">Select a class</option>
+                                            <option value="math101">Mathematics 101</option>
+                                            <option value="science">Science Discovery</option>
+                                            <option value="english">Literature & Composition</option>
+                                            <option value="cs">Computer Science Basics</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="assignmentDescription">Description</label>
+                                        <textarea id="assignmentDescription" rows="4" placeholder="Describe the assignment..."></textarea>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="assignmentDueDate">Due Date</label>
+                                        <input type="date" id="assignmentDueDate">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="assignmentFiles">Attach Files</label>
+                                        <div class="file-upload">
+                                            <input type="file" id="assignmentFiles" multiple>
+                                            <label for="assignmentFiles" class="file-upload-label">
+                                                <i class="fas fa-upload"></i>
+                                                Choose Files
+                                            </label>
+                                            <div class="file-list" id="fileList"></div>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="assignmentPoints">Points Possible</label>
+                                        <input type="number" id="assignmentPoints" min="1" max="1000" value="100">
+                                    </div>
+                                    <button class="btn btn-teal" id="publishAssignmentBtn">
+                                        <i class="fas fa-paper-plane"></i>
+                                        Publish Assignment
+                                    </button>
+                                </div>
+                            </div>
+                            <!-- Grading Tool -->
+                            <div class="tool-content" id="gradingTool" style="display: none;">
+                                <div class="grading-interface">
+                                    <div class="grading-header">
+                                        <div class="grading-stats">
+                                            <div class="stat-item">
+                                                <span class="stat-value">24</span>
+                                                <span class="stat-label">Students</span>
+                                            </div>
+                                            <div class="stat-item">
+                                                <span class="stat-value">18</span>
+                                                <span class="stat-label">Submitted</span>
+                                            </div>
+                                            <div class="stat-item">
+                                                <span class="stat-value">6</span>
+                                                <span class="stat-label">Pending</span>
+                                            </div>
+                                            <div class="stat-item">
+                                                <span class="stat-value">85.6</span>
+                                                <span class="stat-label">Average</span>
+                                            </div>
+                                        </div>
+                                        <div class="grading-actions">
+                                            <button class="btn btn-outline btn-small" id="exportGradesBtn">
+                                                <i class="fas fa-download"></i>
+                                                Export
+                                            </button>
+                                            <button class="btn btn-teal btn-small" id="releaseGradesBtn">
+                                                <i class="fas fa-share"></i>
+                                                Release All
+                                            </button>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="grading-list">
+                                        <div class="grading-item">
+                                            <div class="student-info">
+                                                <div class="student-avatar">
+                                                    <i class="fas fa-user"></i>
+                                                </div>
+                                                <div>
+                                                    <h4>Alex Johnson</h4>
+                                                    <p>Submitted: Jan 20, 2026</p>
+                                                </div>
+                                            </div>
+                                            <div class="grade-input">
+                                                <input type="number" min="0" max="100" value="92" class="grade-value">
+                                                <span>/100</span>
+                                            </div>
+                                            <div class="grade-actions">
+                                                <button class="btn-action add-comment">
+                                                    <i class="fas fa-comment"></i>
+                                                </button>
+                                                <button class="btn-action view-submission">
+                                                    <i class="fas fa-eye"></i>
+                                                </button>
+                                                <button class="btn-action save-grade">
+                                                    <i class="fas fa-check"></i>
+                                                </button>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="grading-item">
+                                            <div class="student-info">
+                                                <div class="student-avatar">
+                                                    <i class="fas fa-user"></i>
+                                                </div>
+                                                <div>
+                                                    <h4>Maria Garcia</h4>
+                                                    <p>Submitted: Jan 21, 2026</p>
+                                                </div>
+                                            </div>
+                                            <div class="grade-input">
+                                                <input type="number" min="0" max="100" value="88" class="grade-value">
+                                                <span>/100</span>
+                                            </div>
+                                            <div class="grade-actions">
+                                                <button class="btn-action add-comment">
+                                                    <i class="fas fa-comment"></i>
+                                                </button>
+                                                <button class="btn-action view-submission">
+                                                    <i class="fas fa-eye"></i>
+                                                </button>
+                                                <button class="btn-action save-grade">
+                                                    <i class="fas fa-check"></i>
+                                                </button>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="grading-item pending">
+                                            <div class="student-info">
+                                                <div class="student-avatar">
+                                                    <i class="fas fa-user"></i>
+                                                </div>
+                                                <div>
+                                                    <h4>David Smith</h4>
+                                                    <p>Not submitted</p>
+                                                </div>
+                                            </div>
+                                            <div class="grade-input">
+                                                <span class="pending-text">Pending</span>
+                                            </div>
+                                            <div class="grade-actions">
+                                                <button class="btn-action send-reminder">
+                                                    <i class="fas fa-bell"></i>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Analytics Tool -->
+                            <div class="tool-content" id="analyticsTool" style="display: none;">
+                                <div class="analytics-dashboard">
+                                    <div class="analytics-charts">
+                                        <div class="chart-container">
+                                            <h4>Class Performance</h4>
+                                            <div class="chart-placeholder">
+                                                <div class="chart-bar" style="height: 80%; background-color: var(--primary-teal);"></div>
+                                                <div class="chart-bar" style="height: 65%; background-color: var(--primary-blue);"></div>
+                                                <div class="chart-bar" style="height: 90%; background-color: var(--secondary-green);"></div>
+                                                <div class="chart-bar" style="height: 75%; background-color: var(--secondary-yellow);"></div>
+                                            </div>
+                                            <div class="chart-labels">
+                                                <span>Test 1</span>
+                                                <span>Test 2</span>
+                                                <span>Quiz</span>
+                                                <span>Project</span>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="chart-container">
+                                            <h4>Attendance Rate</h4>
+                                            <div class="attendance-chart">
+                                                <div class="attendance-circle">
+                                                    <span class="attendance-value">94%</span>
+                                                </div>
+                                                <div class="attendance-info">
+                                                    <p>24/28 Students</p>
+                                                    <p class="trend-up">+2% from last week</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="analytics-table">
+                                        <h4>Student Progress</h4>
+                                        <table>
+                                            <thead>
+                                                <tr>
+                                                    <th>Student</th>
+                                                    <th>Assignments</th>
+                                                    <th>Average</th>
+                                                    <th>Trend</th>
+                                                    <th>Status</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td>Alex Johnson</td>
+                                                    <td>8/10</td>
+                                                    <td>92%</td>
+                                                    <td><span class="trend-up">↑</span></td>
+                                                    <td><span class="status-good">Excellent</span></td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Maria Garcia</td>
+                                                    <td>7/10</td>
+                                                    <td>85%</td>
+                                                    <td><span class="trend-up">↑</span></td>
+                                                    <td><span class="status-good">Good</span></td>
+                                                </tr>
+                                                <tr>
+                                                    <td>David Smith</td>
+                                                    <td>5/10</td>
+                                                    <td>68%</td>
+                                                    <td><span class="trend-down">↓</span></td>
+                                                    <td><span class="status-warning">Needs Help</span></td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Sarah Wilson</td>
+                                                    <td>9/10</td>
+                                                    <td>95%</td>
+                                                    <td><span class="trend-up">↑</span></td>
+                                                    <td><span class="status-good">Excellent</span></td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    
+                                    <div class="analytics-insights">
+                                        <h4>Key Insights</h4>
+                                        <div class="insight-item">
+                                            <i class="fas fa-lightbulb"></i>
+                                            <p>Students perform better on practical assignments than theoretical tests.</p>
+                                        </div>
+                                        <div class="insight-item">
+                                            <i class="fas fa-exclamation-triangle"></i>
+                                            <p>3 students are at risk of falling behind. Consider scheduling extra help sessions.</p>
+                                        </div>
+                                        <div class="insight-item">
+                                            <i class="fas fa-chart-line"></i>
+                                            <p>Class average has improved by 8% since the beginning of the semester.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Parent Communication Tool -->
+                            <div class="tool-content" id="parentCommTool" style="display: none;">
+                                <div class="parent-comm-interface">
+                                    <div class="comm-tabs">
+                                        <button class="comm-tab active" data-tab="messages">Messages</button>
+                                        <button class="comm-tab" data-tab="announcements">Announcements</button>
+                                        <button class="comm-tab" data-tab="progress">Progress Reports</button>
+                                    </div>
+                                    
+                                    <div class="comm-content">
+                                        <div class="comm-tab-content active" id="messagesTab">
+                                            <div class="message-composer">
+                                                <div class="form-group">
+                                                    <label for="recipientSelect">Select Recipients</label>
+                                                    <select id="recipientSelect" multiple>
+                                                        <option value="all">All Parents</option>
+                                                        <option value="math101">Mathematics 101 Parents</option>
+                                                        <option value="science">Science Discovery Parents</option>
+                                                        <option value="specific">Specific Parents...</option>
+                                                    </select>
+                                                </div>
+                                                <div class="form-group">
+                                                    <label for="messageSubject">Subject</label>
+                                                    <input type="text" id="messageSubject" placeholder="Enter message subject">
+                                                </div>
+                                                <div class="form-group">
+                                                    <label for="messageBody">Message</label>
+                                                    <textarea id="messageBody" rows="6" placeholder="Type your message here..."></textarea>
+                                                </div>
+                                                <div class="form-group">
+                                                    <label class="checkbox-container">
+                                                        <input type="checkbox" id="includeProgress" checked>
+                                                        <span class="checkmark"></span>
+                                                        Include student progress summary
+                                                    </label>
+                                                </div>
+                                                <button class="btn btn-teal" id="sendMessageBtn">
+                                                    <i class="fas fa-paper-plane"></i>
+                                                    Send Message
+                                                </button>
+                                            </div>
+                                            
+                                            <div class="message-history">
+                                                <h4>Recent Messages</h4>
+                                                <div class="message-item">
+                                                    <div class="message-header">
+                                                        <strong>Parent-Teacher Meeting Reminder</strong>
+                                                        <span class="message-date">Jan 15, 2026</span>
+                                                    </div>
+                                                    <p>Sent to all Mathematics 101 parents • 24 recipients</p>
+                                                </div>
+                                                <div class="message-item">
+                                                    <div class="message-header">
+                                                        <strong>Science Fair Update</strong>
+                                                        <span class="message-date">Jan 10, 2026</span>
+                                                    </div>
+                                                    <p>Sent to Science Discovery parents • 18 recipients</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="comm-tab-content" id="announcementsTab">
+                                            <div class="announcement-editor">
+                                                <div class="form-group">
+                                                    <label for="announcementTitle">Announcement Title</label>
+                                                    <input type="text" id="announcementTitle" placeholder="Enter announcement title">
+                                                </div>
+                                                <div class="form-group">
+                                                    <label for="announcementContent">Content</label>
+                                                    <textarea id="announcementContent" rows="8" placeholder="Type your announcement..."></textarea>
+                                                </div>
+                                                <div class="form-group">
+                                                    <label for="announcementClasses">Select Classes</label>
+                                                    <div class="class-selection">
+                                                        <label class="checkbox-container">
+                                                            <input type="checkbox" value="math101" checked>
+                                                            <span class="checkmark"></span>
+                                                            Mathematics 101
+                                                        </label>
+                                                        <label class="checkbox-container">
+                                                            <input type="checkbox" value="science" checked>
+                                                            <span class="checkmark"></span>
+                                                            Science Discovery
+                                                        </label>
+                                                        <label class="checkbox-container">
+                                                            <input type="checkbox" value="english">
+                                                            <span class="checkmark"></span>
+                                                            Literature & Composition
+                                                        </label>
+                                                    </div>
+                                                </div>
+                                                <button class="btn btn-teal" id="postAnnouncementBtn">
+                                                    <i class="fas fa-bullhorn"></i>
+                                                    Post Announcement
+                                                </button>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="comm-tab-content" id="progressTab">
+                                            <div class="progress-reports">
+                                                <div class="reports-header">
+                                                    <h4>Generate Progress Reports</h4>
+                                                    <button class="btn btn-outline" id="generateAllReportsBtn">
+                                                        <i class="fas fa-file-pdf"></i>
+                                                        Generate All
+                                                    </button>
+                                                </div>
+                                                <div class="reports-list">
+                                                    <div class="report-item">
+                                                        <div class="report-info">
+                                                            <h5>Mathematics 101 Progress Report</h5>
+                                                            <p>Last generated: Jan 12, 2026 • 24 students</p>
+                                                        </div>
+                                                        <div class="report-actions">
+                                                            <button class="btn btn-outline btn-small">
+                                                                <i class="fas fa-eye"></i>
+                                                                Preview
+                                                            </button>
+                                                            <button class="btn btn-teal btn-small">
+                                                                <i class="fas fa-download"></i>
+                                                                Download
+                                                            </button>
+                                                        </div>
+                                                    </div>
+                                                    <div class="report-item">
+                                                        <div class="report-info">
+                                                            <h5>Science Discovery Progress Report</h5>
+                                                            <p>Last generated: Jan 10, 2026 • 18 students</p>
+                                                        </div>
+                                                        <div class="report-actions">
+                                                            <button class="btn btn-outline btn-small">
+                                                                <i class="fas fa-eye"></i>
+                                                                Preview
+                                                            </button>
+                                                            <button class="btn btn-teal btn-small">
+                                                                <i class="fas fa-download"></i>
+                                                                Download
+                                                            </button>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Student Hub Module -->
+                <section class="student-hub" id="studentHub">
+                    <div class="module-header">
+                        <div class="header-content">
+                            <div class="header-icon">
+                                <i class="fas fa-user-graduate"></i>
+                            </div>
+                            <div>
+                                <h2>Student Hub</h2>
+                                <p>Learning resources and tools for students</p>
+                            </div>
+                        </div>
+                        <div class="header-actions">
+                            <button class="btn btn-green" id="viewAssignmentsBtn">
+                                <i class="fas fa-list"></i>
+                                View Assignments
+                            </button>
+                            <button class="btn btn-outline" id="viewAllStudentToolsBtn">
+                                <i class="fas fa-list"></i>
+                                View All Tools
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="student-hub-content">
+                        <!-- Tool Selection -->
+                        <div class="tool-selection" id="studentToolSelection">
+                            <div class="hub-grid">
+                                <div class="hub-tool" id="myCoursesTool">
+                                    <div class="tool-icon">
+                                        <i class="fas fa-book-open"></i>
+                                    </div>
+                                    <h4>My Courses</h4>
+                                    <p>Access all enrolled courses and learning materials</p>
+                                    <button class="btn btn-outline btn-small open-student-tool-btn" data-tool="courses">
+                                        Explore
+                                    </button>
+                                </div>
+                                
+                                <div class="hub-tool" id="submitWorkTool">
+                                    <div class="tool-icon">
+                                        <i class="fas fa-upload"></i>
+                                    </div>
+                                    <h4>Submit Work</h4>
+                                    <p>Upload assignments using multiple formats</p>
+                                    <button class="btn btn-outline btn-small open-student-tool-btn" data-tool="submit">
+                                        Submit
+                                    </button>
+                                </div>
+                                
+                                <div class="hub-tool" id="trackProgressTool">
+                                    <div class="tool-icon">
+                                        <i class="fas fa-chart-line"></i>
+                                    </div>
+                                    <h4>Track Progress</h4>
+                                    <p>Monitor grades and learning achievements</p>
+                                    <button class="btn btn-outline btn-small open-student-tool-btn" data-tool="progress">
+                                        View
+                                    </button>
+                                </div>
+                                
+                                <div class="hub-tool" id="studyGroupsTool">
+                                    <div class="tool-icon">
+                                        <i class="fas fa-users"></i>
+                                    </div>
+                                    <h4>Study Groups</h4>
+                                    <p>Collaborate with classmates on projects</p>
+                                    <button class="btn btn-outline btn-small open-student-tool-btn" data-tool="studyGroups">
+                                        Join
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Tool Interfaces -->
+                        <div class="tool-interface" id="studentToolInterface" style="display: none;">
+                            <div class="tool-header">
+                                <button class="btn btn-outline btn-small" id="backToStudentToolsBtn">
+                                    <i class="fas fa-arrow-left"></i>
+                                    Back to Tools
+                                </button>
+                                <h3 id="currentStudentToolTitle">Student Tool Interface</h3>
+                            </div>
+                            
+                            <!-- My Courses Tool -->
+                            <div class="tool-content" id="coursesTool" style="display: none;">
+                                <div class="courses-interface">
+                                    <div class="courses-grid">
+                                        <div class="course-card detailed">
+                                            <div class="course-header">
+                                                <div class="course-icon math">
+                                                    <i class="fas fa-calculator"></i>
+                                                </div>
+                                                <div>
+                                                    <h4>Mathematics 101</h4>
+                                                    <p class="course-teacher">Dr. Sarah Johnson</p>
+                                                </div>
+                                                <span class="course-grade">A-</span>
+                                            </div>
+                                            <div class="course-progress">
+                                                <div class="progress-bar">
+                                                    <div class="progress-fill" style="width: 85%"></div>
+                                                </div>
+                                                <span class="progress-text">85% Complete</span>
+                                            </div>
+                                            <div class="course-resources">
+                                                <h5>Resources</h5>
+                                                <div class="resource-list">
+                                                    <div class="resource-item">
+                                                        <i class="fas fa-file-pdf"></i>
+                                                        <span>Chapter 3 Notes</span>
+                                                        <button class="btn-action download-resource">
+                                                            <i class="fas fa-download"></i>
+                                                        </button>
+                                                    </div>
+                                                    <div class="resource-item">
+                                                        <i class="fas fa-video"></i>
+                                                        <span>Lecture Recording</span>
+                                                        <button class="btn-action watch-resource">
+                                                            <i class="fas fa-play"></i>
+                                                        </button>
+                                                    </div>
+                                                    <div class="resource-item">
+                                                        <i class="fas fa-link"></i>
+                                                        <span>Practice Problems</span>
+                                                        <button class="btn-action open-resource">
+                                                            <i class="fas fa-external-link-alt"></i>
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="course-actions">
+                                                <button class="btn btn-outline btn-small">
+                                                    <i class="fas fa-calendar"></i>
+                                                    Schedule
+                                                </button>
+                                                <button class="btn btn-teal btn-small">
+                                                    <i class="fas fa-book-open"></i>
+                                                    Continue
+                                                </button>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="course-card detailed">
+                                            <div class="course-header">
+                                                <div class="course-icon science">
+                                                    <i class="fas fa-flask"></i>
+                                                </div>
+                                                <div>
+                                                    <h4>Science Discovery</h4>
+                                                    <p class="course-teacher">Prof. Michael Chen</p>
+                                                </div>
+                                                <span class="course-grade">B+</span>
+                                            </div>
+                                            <div class="course-progress">
+                                                <div class="progress-bar">
+                                                    <div class="progress-fill" style="width: 72%"></div>
+                                                </div>
+                                                <span class="progress-text">72% Complete</span>
+                                            </div>
+                                            <div class="course-resources">
+                                                <h5>Upcoming</h5>
+                                                <div class="upcoming-item">
+                                                    <i class="fas fa-flask"></i>
+                                                    <div>
+                                                        <strong>Lab Experiment</strong>
+                                                        <p>Due: Jan 28, 2026</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="course-actions">
+                                                <button class="btn btn-outline btn-small">
+                                                    <i class="fas fa-edit"></i>
+                                                    Prepare
+                                                </button>
+                                                <button class="btn btn-teal btn-small">
+                                                    <i class="fas fa-video"></i>
+                                                    Watch Lecture
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="course-schedule">
+                                        <h4>Today's Schedule</h4>
+                                        <div class="schedule-list">
+                                            <div class="schedule-item">
+                                                <div class="schedule-time">
+                                                    <span class="time">9:00 AM</span>
+                                                    <span class="duration">90 min</span>
+                                                </div>
+                                                <div class="schedule-details">
+                                                    <h5>Mathematics 101</h5>
+                                                    <p>Linear Equations • Room 204</p>
+                                                    <a href="#" class="join-link">
+                                                        <i class="fas fa-video"></i>
+                                                        Join Class
+                                                    </a>
+                                                </div>
+                                            </div>
+                                            <div class="schedule-item">
+                                                <div class="schedule-time">
+                                                    <span class="time">1:00 PM</span>
+                                                    <span class="duration">90 min</span>
+                                                </div>
+                                                <div class="schedule-details">
+                                                    <h5>Science Discovery</h5>
+                                                    <p>Physics Lab • Room 312</p>
+                                                    <a href="#" class="join-link">
+                                                        <i class="fas fa-video"></i>
+                                                        Join Class
+                                                    </a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Submit Work Tool -->
+                            <div class="tool-content" id="submitTool" style="display: none;">
+                                <div class="submit-interface">
+                                    <div class="assignment-selector">
+                                        <div class="form-group">
+                                            <label for="selectAssignment">Select Assignment</label>
+                                            <select id="selectAssignment">
+                                                <option value="">Choose an assignment</option>
+                                                <option value="mathQuiz">Algebra Chapter 3 Quiz</option>
+                                                <option value="scienceLab">Science Lab Report</option>
+                                                <option value="literatureEssay">Literature Essay</option>
+                                                <option value="programmingProject">Programming Project</option>
+                                            </select>
+                                        </div>
+                                        
+                                        <div class="assignment-details" id="assignmentDetails" style="display: none;">
+                                            <h4>Algebra Chapter 3 Quiz</h4>
+                                            <p class="assignment-info">Mathematics 101 • Due: Jan 25, 2026 • 15% of grade</p>
+                                            <p class="assignment-description">Solving linear equations with multiple variables. Submit your solutions showing all work.</p>
+                                            
+                                            <div class="submission-form">
+                                                <div class="form-group">
+                                                    <label for="submissionText">Your Solution</label>
+                                                    <textarea id="submissionText" rows="6" placeholder="Type your solution or paste it here..."></textarea>
+                                                </div>
+                                                
+                                                <div class="form-group">
+                                                    <label>Upload Files</label>
+                                                    <div class="file-upload-area" id="fileUploadArea">
+                                                        <i class="fas fa-cloud-upload-alt"></i>
+                                                        <p>Drag and drop files here or click to browse</p>
+                                                        <input type="file" id="studentFiles" multiple>
+                                                    </div>
+                                                    <div class="file-list" id="studentFileList"></div>
+                                                </div>
+                                                
+                                                <div class="form-group">
+                                                    <label class="checkbox-container">
+                                                        <input type="checkbox" id="confirmOriginal" required>
+                                                        <span class="checkmark"></span>
+                                                        I confirm this is my original work
+                                                    </label>
+                                                </div>
+                                                
+                                                <div class="submission-actions">
+                                                    <button class="btn btn-outline" id="saveDraftBtn">
+                                                        <i class="fas fa-save"></i>
+                                                        Save Draft
+                                                    </button>
+                                                    <button class="btn btn-teal" id="submitAssignmentBtn">
+                                                        <i class="fas fa-paper-plane"></i>
+                                                        Submit Assignment
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="submission-history">
+                                        <h4>Recent Submissions</h4>
+                                        <div class="submission-item">
+                                            <div class="submission-header">
+                                                <strong>Science Lab Report</strong>
+                                                <span class="submission-date">Jan 20, 2026</span>
+                                            </div>
+                                            <p>Submitted • Graded: 92/100</p>
+                                            <div class="submission-actions">
+                                                <button class="btn-action view-feedback">
+                                                    <i class="fas fa-comment"></i>
+                                                    Feedback
+                                                </button>
+                                                <button class="btn-action download-submission">
+                                                    <i class="fas fa-download"></i>
+                                                    Download
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Track Progress Tool -->
+                            <div class="tool-content" id="progressTool" style="display: none;">
+                                <div class="progress-tracker">
+                                    <div class="grades-overview">
+                                        <div class="overview-card">
+                                            <div class="overview-header">
+                                                <h4>Overall GPA</h4>
+                                                <span class="gpa">3.65</span>
+                                            </div>
+                                            <div class="overview-trend">
+                                                <span class="trend-up">↑ 0.15 from last term</span>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="overview-card">
+                                            <div class="overview-header">
+                                                <h4>Completed Credits</h4>
+                                                <span class="credits">42/120</span>
+                                            </div>
+                                            <div class="progress-bar">
+                                                <div class="progress-fill" style="width: 35%"></div>
+                                            </div>
+                                            <p class="progress-text">35% Complete</p>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="grades-details">
+                                        <h4>Course Grades</h4>
+                                        <table class="grades-table">
+                                            <thead>
+                                                <tr>
+                                                    <th>Course</th>
+                                                    <th>Assignments</th>
+                                                    <th>Current Grade</th>
+                                                    <th>Trend</th>
+                                                    <th>Actions</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td>
+                                                        <strong>Mathematics 101</strong>
+                                                        <p>Dr. Sarah Johnson</p>
+                                                    </td>
+                                                    <td>8/10</td>
+                                                    <td class="grade-a">A- (92%)</td>
+                                                    <td><span class="trend-up">↑ Improving</span></td>
+                                                    <td>
+                                                        <button class="btn-action view-details">
+                                                            <i class="fas fa-chart-line"></i>
+                                                        </button>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td>
+                                                        <strong>Science Discovery</strong>
+                                                        <p>Prof. Michael Chen</p>
+                                                    </td>
+                                                    <td>7/10</td>
+                                                    <td class="grade-b">B+ (88%)</td>
+                                                    <td><span class="trend-up">↑ Improving</span></td>
+                                                    <td>
+                                                        <button class="btn-action view-details">
+                                                            <i class="fas fa-chart-line"></i>
+                                                        </button>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td>
+                                                        <strong>Literature & Composition</strong>
+                                                        <p>Ms. Emily Watson</p>
+                                                    </td>
+                                                    <td>6/8</td>
+                                                    <td class="grade-b">B (85%)</td>
+                                                    <td><span class="trend-stable">→ Stable</span></td>
+                                                    <td>
+                                                        <button class="btn-action view-details">
+                                                            <i class="fas fa-chart-line"></i>
+                                                        </button>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    
+                                    <div class="achievements">
+                                        <h4>Achievements</h4>
+                                        <div class="achievements-grid">
+                                            <div class="achievement-item">
+                                                <div class="achievement-icon">
+                                                    <i class="fas fa-trophy"></i>
+                                                </div>
+                                                <div class="achievement-info">
+                                                    <h5>Perfect Attendance</h5>
+                                                    <p>30 consecutive days</p>
+                                                </div>
+                                            </div>
+                                            <div class="achievement-item">
+                                                <div class="achievement-icon">
+                                                    <i class="fas fa-star"></i>
+                                                </div>
+                                                <div class="achievement-info">
+                                                    <h5>Quick Learner</h5>
+                                                    <p>5 assignments submitted early</p>
+                                                </div>
+                                            </div>
+                                            <div class="achievement-item">
+                                                <div class="achievement-icon">
+                                                    <i class="fas fa-lightbulb"></i>
+                                                </div>
+                                                <div class="achievement-info">
+                                                    <h5>Critical Thinker</h5>
+                                                    <p>Top 10% in problem-solving</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Study Groups Tool -->
+                            <div class="tool-content" id="studyGroupsTool" style="display: none;">
+                                <div class="study-groups-interface">
+                                    <div class="groups-header">
+                                        <button class="btn btn-green" id="createGroupBtn">
+                                            <i class="fas fa-plus"></i>
+                                            Create Study Group
+                                        </button>
+                                        <div class="search-groups">
+                                            <input type="text" placeholder="Search study groups...">
+                                            <i class="fas fa-search"></i>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="groups-list">
+                                        <div class="group-card">
+                                            <div class="group-header">
+                                                <div class="group-icon math">
+                                                    <i class="fas fa-calculator"></i>
+                                                </div>
+                                                <div>
+                                                    <h4>Math Study Group</h4>
+                                                    <p class="group-meta">Mathematics 101 • 8 members</p>
+                                                </div>
+                                                <span class="group-status active">Active</span>
+                                            </div>
+                                            <div class="group-description">
+                                                <p>Weekly problem-solving sessions for Algebra concepts.</p>
+                                            </div>
+                                            <div class="group-schedule">
+                                                <div class="schedule-item">
+                                                    <i class="fas fa-calendar-day"></i>
+                                                    <span>Every Wednesday</span>
+                                                </div>
+                                                <div class="schedule-item">
+                                                    <i class="fas fa-clock"></i>
+                                                    <span>4:00 PM - 5:30 PM</span>
+                                                </div>
+                                            </div>
+                                            <div class="group-actions">
+                                                <button class="btn btn-outline btn-small">
+                                                    <i class="fas fa-info-circle"></i>
+                                                    Details
+                                                </button>
+                                                <button class="btn btn-teal btn-small">
+                                                    <i class="fas fa-door-open"></i>
+                                                    Join
+                                                </button>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="group-card">
+                                            <div class="group-header">
+                                                <div class="group-icon science">
+                                                    <i class="fas fa-flask"></i>
+                                                </div>
+                                                <div>
+                                                    <h4>Science Lab Partners</h4>
+                                                    <p class="group-meta">Science Discovery • 6 members</p>
+                                                </div>
+                                                <span class="group-status active">Active</span>
+                                            </div>
+                                            <div class="group-description">
+                                                <p>Collaborate on lab reports and experiment analysis.</p>
+                                            </div>
+                                            <div class="group-schedule">
+                                                <div class="schedule-item">
+                                                    <i class="fas fa-calendar-day"></i>
+                                                    <span>Flexible</span>
+                                                </div>
+                                                <div class="schedule-item">
+                                                    <i class="fas fa-clock"></i>
+                                                    <span>Online Collaboration</span>
+                                                </div>
+                                            </div>
+                                            <div class="group-actions">
+                                                <button class="btn btn-outline btn-small">
+                                                    <i class="fas fa-info-circle"></i>
+                                                    Details
+                                                </button>
+                                                <button class="btn btn-teal btn-small">
+                                                    <i class="fas fa-door-open"></i>
+                                                    Join
+                                                </button>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="group-card">
+                                            <div class="group-header">
+                                                <div class="group-icon computer">
+                                                    <i class="fas fa-laptop-code"></i>
+                                                </div>
+                                                <div>
+                                                    <h4>Programming Help</h4>
+                                                    <p class="group-meta">Computer Science • 12 members</p>
+                                                </div>
+                                                <span class="group-status full">Full</span>
+                                            </div>
+                                            <div class="group-description">
+                                                <p>Peer programming and code review sessions.</p>
+                                            </div>
+                                            <div class="group-schedule">
+                                                <div class="schedule-item">
+                                                    <i class="fas fa-calendar-day"></i>
+                                                    <span>Every Friday</span>
+                                                </div>
+                                                <div class="schedule-item">
+                                                    <i class="fas fa-clock"></i>
+                                                    <span>3:00 PM - 4:30 PM</span>
+                                                </div>
+                                            </div>
+                                            <div class="group-actions">
+                                                <button class="btn btn-outline btn-small">
+                                                    <i class="fas fa-info-circle"></i>
+                                                    Details
+                                                </button>
+                                                <button class="btn btn-secondary btn-small">
+                                                    <i class="fas fa-bell"></i>
+                                                    Notify
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="group-chat">
+                                        <h4>Active Group Chat</h4>
+                                        <div class="chat-container">
+                                            <div class="chat-messages" id="groupChatMessages">
+                                                <div class="message user">
+                                                    <div class="message-content">
+                                                        <strong>You:</strong> Does anyone understand problem 3 from the algebra assignment?
+                                                    </div>
+                                                    <div class="message-time">2:30 PM</div>
+                                                </div>
+                                                <div class="message other">
+                                                    <div class="message-content">
+                                                        <strong>Alex:</strong> Yes, I solved it. It's about solving for x in the equation...
+                                                    </div>
+                                                    <div class="message-time">2:32 PM</div>
+                                                </div>
+                                            </div>
+                                            <div class="chat-input">
+                                                <input type="text" id="groupChatInput" placeholder="Type a message...">
+                                                <button class="btn btn-teal" id="sendGroupMessageBtn">
+                                                    <i class="fas fa-paper-plane"></i>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- E-Library -->
+                <section class="books-section" id="books">
+                    <div class="module-header">
+                        <div class="header-content">
+                            <div class="header-icon">
+                                <i class="fas fa-book-open"></i>
+                            </div>
+                            <div>
+                                <h2>E-Library</h2>
+                                <p>Access comprehensive textbooks and learning resources</p>
+                            </div>
+                        </div>
+                        <div class="header-actions">
+                            <button class="btn btn-blue" id="viewAllBooks">
+                                <i class="fas fa-book"></i>
+                                View All
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="books-grid">
+                        <!-- Thomas Calculus -->
+                        <div class="book-card">
+                            <div class="book-cover">
+                                <div class="book-placeholder">
+                                    <i class="fas fa-calculator"></i>
+                                    <span>Calculus</span>
+                                </div>
+                                <span class="book-badge">Featured</span>
+                            </div>
+                            <div class="book-content">
+                                <h4>Thomas' Calculus</h4>
+                                <p class="book-meta">14th Edition • Mathematics</p>
+                                <p class="book-description">Comprehensive guide to calculus concepts with practical applications and advanced topics.</p>
+                                <div class="book-actions">
+                                    <a href="https://mbookshelf.naingdroidapps.com/book/30455-thomas-calculus-14th-edition-#google_vignette" 
+                                       target="_blank" 
+                                       class="btn btn-teal btn-small" 
+                                       id="calculusBookBtn">
+                                        <i class="fas fa-external-link-alt"></i>
+                                        Read Online
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Advanced Calculus -->
+                        <div class="book-card">
+                            <div class="book-cover">
+                                <div class="book-placeholder">
+                                    <i class="fas fa-chart-line"></i>
+                                    <span>Advanced</span>
+                                </div>
+                            </div>
+                            <div class="book-content">
+                                <h4>Advanced Calculus</h4>
+                                <p class="book-meta">Multivariable • Engineering</p>
+                                <p class="book-description">Advanced calculus concepts for engineering and physics students with real-world applications.</p>
+                                <div class="book-actions">
+                                    <a href="https://dl.icdst.org/pdfs/files4/39e1817b05cf155433309dbb2f3289fe.pdf" 
+                                       target="_blank" 
+                                       class="btn btn-teal btn-small" 
+                                       id="advancedCalculusBtn">
+                                        <i class="fas fa-external-link-alt"></i>
+                                        Read Online
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Discrete Mathematics -->
+                        <div class="book-card">
+                            <div class="book-cover">
+                                <div class="book-placeholder">
+                                    <i class="fas fa-sitemap"></i>
+                                    <span>Discrete Math</span>
+                                </div>
+                                <span class="book-badge">New</span>
+                            </div>
+                            <div class="book-content">
+                                <h4>Discrete Mathematics</h4>
+                                <p class="book-meta">8th Edition • Computer Science</p>
+                                <p class="book-description">Essential concepts for computer science and mathematics students with practical examples.</p>
+                                <div class="book-actions">
+                                    <a href="https://www.youseficlass.ir/wp-content/uploads/2023/07/Discrete-Mathematics-and-Its-Applications-8th-Edition.pdf" 
+                                       target="_blank" 
+                                       class="btn btn-teal btn-small" 
+                                       id="discreteMathBtn">
+                                        <i class="fas fa-external-link-alt"></i>
+                                        Read Online
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Physics Fundamentals -->
+                        <div class="book-card">
+                            <div class="book-cover">
+                                <div class="book-placeholder">
+                                    <i class="fas fa-atom"></i>
+                                    <span>Physics</span>
+                                </div>
+                            </div>
+                            <div class="book-content">
+                                <h4>Physics Fundamentals</h4>
+                                <p class="book-meta">University Level • Science</p>
+                                <p class="book-description">Comprehensive physics textbook covering mechanics to quantum physics with experiments.</p>
+                                <div class="book-actions">
+                                    <button class="btn btn-teal btn-small disabled" id="physicsBookBtn">
+                                        <i class="fas fa-external-link-alt"></i>
+                                        Coming Soon
+                                    </button>
+                                    <button class="btn btn-outline btn-small" id="notifyPhysicsBtn">
+                                        <i class="fas fa-bell"></i>
+                                        Notify Me
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Assignments Module -->
+                <section class="assignments-section" id="assignments">
+                    <div class="module-header">
+                        <div class="header-content">
+                            <div class="header-icon">
+                                <i class="fas fa-tasks"></i>
+                            </div>
+                            <div>
+                                <h2>Assignments</h2>
+                                <p>Create, submit, and manage assignments</p>
+                            </div>
+                        </div>
+                        <div class="header-actions">
+                            <button class="btn btn-teal" id="createAssignmentBtn">
+                                <i class="fas fa-plus"></i>
+                                Create Assignment
+                            </button>
+                            <button class="btn btn-green" id="viewMySubmissionsBtn">
+                                <i class="fas fa-list"></i>
+                                My Submissions
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="assignments-container">
+                        <!-- Teacher View -->
+                        <div class="assignments-teacher-view show" id="teacherAssignmentsView">
+                            <h3>Assignments Management</h3>
+                            <div class="assignments-stats">
+                                <div class="stat-card">
+                                    <div class="stat-icon">
+                                        <i class="fas fa-tasks"></i>
+                                    </div>
+                                    <div class="stat-info">
+                                        <h4>12</h4>
+                                        <p>Total Assignments</p>
+                                    </div>
+                                </div>
+                                <div class="stat-card">
+                                    <div class="stat-icon">
+                                        <i class="fas fa-check-circle"></i>
+                                    </div>
+                                    <div class="stat-info">
+                                        <h4>85</h4>
+                                        <p>Submissions Graded</p>
+                                    </div>
+                                </div>
+                                <div class="stat-card">
+                                    <div class="stat-icon">
+                                        <i class="fas fa-clock"></i>
+                                    </div>
+                                    <div class="stat-info">
+                                        <h4>23</h4>
+                                        <p>Pending Review</p>
+                                    </div>
+                                </div>
+                                <div class="stat-card">
+                                    <div class="stat-icon">
+                                        <i class="fas fa-exclamation-circle"></i>
+                                    </div>
+                                    <div class="stat-info">
+                                        <h4>8</h4>
+                                        <p>Overdue</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="assignments-list">
+                                <h4>Recent Assignments</h4>
+                                <div class="assignments-table">
+                                    <div class="table-header">
+                                        <div class="table-cell">Assignment</div>
+                                        <div class="table-cell">Class</div>
+                                        <div class="table-cell">Due Date</div>
+                                        <div class="table-cell">Submissions</div>
+                                        <div class="table-cell">Status</div>
+                                        <div class="table-cell">Actions</div>
+                                    </div>
+                                    <div class="table-row">
+                                        <div class="table-cell">
+                                            <strong>Algebra Chapter 3 Quiz</strong>
+                                            <p class="assignment-description">Solving linear equations</p>
+                                        </div>
+                                        <div class="table-cell">Mathematics 101</div>
+                                        <div class="table-cell">Jan 25, 2026</div>
+                                        <div class="table-cell">24/28</div>
+                                        <div class="table-cell">
+                                            <span class="status-badge active">Active</span>
+                                        </div>
+                                        <div class="table-cell">
+                                            <button class="btn-action view-submissions">
+                                                <i class="fas fa-eye"></i>
+                                            </button>
+                                            <button class="btn-action grade-assignment">
+                                                <i class="fas fa-check"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div class="table-row">
+                                        <div class="table-cell">
+                                            <strong>Science Lab Report</strong>
+                                            <p class="assignment-description">Physics experiment analysis</p>
+                                        </div>
+                                        <div class="table-cell">Science Discovery</div>
+                                        <div class="table-cell">Jan 28, 2026</div>
+                                        <div class="table-cell">18/18</div>
+                                        <div class="table-cell">
+                                            <span class="status-badge submitted">Grading</span>
+                                        </div>
+                                        <div class="table-cell">
+                                            <button class="btn-action view-submissions">
+                                                <i class="fas fa-eye"></i>
+                                            </button>
+                                            <button class="btn-action grade-assignment">
+                                                <i class="fas fa-check"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div class="table-row">
+                                        <div class="table-cell">
+                                            <strong>Literature Essay</strong>
+                                            <p class="assignment-description">Analysis of Shakespeare's sonnets</p>
+                                        </div>
+                                        <div class="table-cell">Literature & Composition</div>
+                                        <div class="table-cell">Jan 30, 2026</div>
+                                        <div class="table-cell">15/22</div>
+                                        <div class="table-cell">
+                                            <span class="status-badge active">Active</span>
+                                        </div>
+                                        <div class="table-cell">
+                                            <button class="btn-action view-submissions">
+                                                <i class="fas fa-eye"></i>
+                                            </button>
+                                            <button class="btn-action grade-assignment">
+                                                <i class="fas fa-check"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Student View -->
+                        <div class="assignments-student-view" id="studentAssignmentsView">
+                            <h3>My Assignments</h3>
+                            <div class="student-assignments-grid">
+                                <div class="student-assignment-card pending">
+                                    <div class="assignment-header">
+                                        <div class="assignment-icon math">
+                                            <i class="fas fa-calculator"></i>
+                                        </div>
+                                        <div>
+                                            <h4>Algebra Chapter 3 Quiz</h4>
+                                            <p class="assignment-class">Mathematics 101</p>
+                                        </div>
+                                        <span class="assignment-status pending">Due Soon</span>
+                                    </div>
+                                    <div class="assignment-content">
+                                        <p class="assignment-description">Solving linear equations with multiple variables. Submit your solutions showing all work.</p>
+                                        <div class="assignment-details">
+                                            <div class="detail-item">
+                                                <i class="fas fa-calendar-alt"></i>
+                                                <span>Due: Jan 25, 2026</span>
+                                            </div>
+                                            <div class="detail-item">
+                                                <i class="fas fa-file-alt"></i>
+                                                <span>PDF, Word, Image</span>
+                                            </div>
+                                            <div class="detail-item">
+                                                <i class="fas fa-percentage"></i>
+                                                <span>Worth: 15% of grade</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="assignment-actions">
+                                        <button class="btn btn-teal btn-small submit-assignment">
+                                            <i class="fas fa-upload"></i>
+                                            Submit Work
+                                        </button>
+                                        <button class="btn btn-outline btn-small view-instructions">
+                                            <i class="fas fa-info-circle"></i>
+                                            Instructions
+                                        </button>
+                                    </div>
+                                </div>
+                                
+                                <div class="student-assignment-card submitted">
+                                    <div class="assignment-header">
+                                        <div class="assignment-icon science">
+                                            <i class="fas fa-flask"></i>
+                                        </div>
+                                        <div>
+                                            <h4>Science Lab Report</h4>
+                                            <p class="assignment-class">Science Discovery</p>
+                                        </div>
+                                        <span class="assignment-status submitted">Submitted</span>
+                                    </div>
+                                    <div class="assignment-content">
+                                        <p class="assignment-description">Physics experiment analysis on motion and velocity. Include graphs and calculations.</p>
+                                        <div class="assignment-details">
+                                            <div class="detail-item">
+                                                <i class="fas fa-calendar-alt"></i>
+                                                <span>Submitted: Jan 20, 2026</span>
+                                            </div>
+                                            <div class="detail-item">
+                                                <i class="fas fa-check-circle"></i>
+                                                <span>Graded: 92/100</span>
+                                            </div>
+                                            <div class="detail-item">
+                                                <i class="fas fa-comment"></i>
+                                                <span>Feedback available</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="assignment-actions">
+                                        <button class="btn btn-blue btn-small view-grade">
+                                            <i class="fas fa-chart-line"></i>
+                                            View Grade
+                                        </button>
+                                        <button class="btn btn-outline btn-small view-feedback">
+                                            <i class="fas fa-comment"></i>
+                                            Feedback
+                                        </button>
+                                    </div>
+                                </div>
+                                
+                                <div class="student-assignment-card upcoming">
+                                    <div class="assignment-header">
+                                        <div class="assignment-icon english">
+                                            <i class="fas fa-book"></i>
+                                        </div>
+                                        <div>
+                                            <h4>Literature Essay</h4>
+                                            <p class="assignment-class">Literature & Composition</p>
+                                        </div>
+                                        <span class="assignment-status upcoming">Upcoming</span>
+                                    </div>
+                                    <div class="assignment-content">
+                                        <p class="assignment-description">Analysis of Shakespeare's sonnets. 1500-2000 words with proper citations.</p>
+                                        <div class="assignment-details">
+                                            <div class="detail-item">
+                                                <i class="fas fa-calendar-alt"></i>
+                                                <span>Due: Jan 30, 2026</span>
+                                            </div>
+                                            <div class="detail-item">
+                                                <i class="fas fa-file-alt"></i>
+                                                <span>Word Document</span>
+                                            </div>
+                                            <div class="detail-item">
+                                                <i class="fas fa-percentage"></i>
+                                                <span>Worth: 20% of grade</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="assignment-actions">
+                                        <button class="btn btn-outline btn-small view-instructions">
+                                            <i class="fas fa-info-circle"></i>
+                                            Instructions
+                                        </button>
+                                        <button class="btn btn-secondary btn-small start-draft">
+                                            <i class="fas fa-edit"></i>
+                                            Start Draft
+                                        </button>
+                                    </div>
+                                </div>
+                                
+                                <div class="student-assignment-card overdue">
+                                    <div class="assignment-header">
+                                        <div class="assignment-icon computer">
+                                            <i class="fas fa-laptop-code"></i>
+                                        </div>
+                                        <div>
+                                            <h4>Programming Project</h4>
+                                            <p class="assignment-class">Computer Science Basics</p>
+                                        </div>
+                                        <span class="assignment-status overdue">Overdue</span>
+                                    </div>
+                                    <div class="assignment-content">
+                                        <p class="assignment-description">Create a simple calculator program in Python with GUI interface.</p>
+                                        <div class="assignment-details">
+                                            <div class="detail-item">
+                                                <i class="fas fa-calendar-alt"></i>
+                                                <span>Due: Jan 15, 2026</span>
+                                            </div>
+                                            <div class="detail-item">
+                                                <i class="fas fa-file-alt"></i>
+                                                <span>Python file</span>
+                                            </div>
+                                            <div class="detail-item">
+                                                <i class="fas fa-percentage"></i>
+                                                <span>Late submission accepted</span>
+                                                </div>
+                                        </div>
+                                    </div>
+                                    <div class="assignment-actions">
+                                        <button class="btn btn-red btn-small submit-late">
+                                            <i class="fas fa-exclamation-triangle"></i>
+                                            Submit Late
+                                        </button>
+                                        <button class="btn btn-outline btn-small request-extension">
+                                            <i class="fas fa-clock"></i>
+                                            Request Extension
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Role Toggle -->
+                        <div class="role-toggle">
+                            <div class="toggle-switch">
+                                <button class="toggle-btn active" data-role="teacher">
+                                    <i class="fas fa-chalkboard-teacher"></i>
+                                    Teacher View
+                                </button>
+                                <button class="toggle-btn" data-role="student">
+                                    <i class="fas fa-user-graduate"></i>
+                                    Student View
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Calendar Module -->
+<section class="calendar-section" id="calendar">
+    <div class="module-header">
+        <div class="header-content">
+            <div class="header-icon">
+                <i class="fas fa-calendar-alt"></i>
+            </div>
+            <div>
+                <h2>Academic Calendar</h2>
+                <p>Track important dates and deadlines</p>
+            </div>
+        </div>
+        <div class="header-actions">
+            <button class="btn btn-purple" id="addEventBtn">
+                <i class="fas fa-plus"></i>
+                Add Event
+            </button>
+        </div>
+    </div>
+    
+    <div class="calendar-container">
+        <div class="calendar-controls">
+            <div class="calendar-header">
+                <button class="calendar-nav" id="prevMonthBtn">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <h3 id="currentMonth">January 2026</h3>
+                <button class="calendar-nav" id="nextMonthBtn">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+            
+            <div class="calendar-view-toggles">
+                <button class="view-toggle active" data-view="month">Month</button>
+                <button class="view-toggle" data-view="week">Week</button>
+                <button class="view-toggle" data-view="day">Day</button>
+                <button class="btn btn-outline btn-small" id="todayBtn">Today</button>
+            </div>
+        </div>
+        
+        <div class="calendar-main">
+            <div class="calendar-view month-view active">
+                <div class="calendar-grid">
+                    <div class="calendar-weekdays">
+                        <div>Sun</div>
+                        <div>Mon</div>
+                        <div>Tue</div>
+                        <div>Wed</div>
+                        <div>Thu</div>
+                        <div>Fri</div>
+                        <div>Sat</div>
+                    </div>
+                    <div class="calendar-days" id="calendarDays">
+                        <!-- Calendar days generated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+            
+            <div class="calendar-view week-view">
+                <div class="week-header" id="weekHeader">
+                    <!-- Week days header generated by JavaScript -->
+                </div>
+                <div class="week-timeline" id="weekTimeline">
+                    <!-- Week timeline generated by JavaScript -->
+                </div>
+            </div>
+            
+            <div class="calendar-view day-view">
+                <div class="day-header" id="dayHeader">
+                    <!-- Day header generated by JavaScript -->
+                </div>
+                <div class="day-timeline" id="dayTimeline">
+                    <!-- Day timeline generated by JavaScript -->
+                </div>
+            </div>
+        </div>
+        
+        <div class="calendar-sidebar">
+            <div class="calendar-events">
+                <div class="events-header">
+                    <h4>Upcoming Events</h4>
+                    <button class="btn-action" id="refreshEventsBtn">
+                        <i class="fas fa-sync-alt"></i>
+                    </button>
+                </div>
+                <div class="events-list" id="eventsList">
+                    <!-- Events generated by JavaScript -->
+                </div>
+            </div>
+            
+            <div class="calendar-filters">
+                <h4>Filters</h4>
+                <div class="filter-options">
+                    <label class="checkbox-container">
+                        <input type="checkbox" id="filterClasses" checked>
+                        <span class="checkmark"></span>
+                        Classes
+                    </label>
+                    <label class="checkbox-container">
+                        <input type="checkbox" id="filterAssignments" checked>
+                        <span class="checkmark"></span>
+                        Assignments
+                    </label>
+                    <label class="checkbox-container">
+                        <input type="checkbox" id="filterExams" checked>
+                        <span class="checkmark"></span>
+                        Exams
+                    </label>
+                    <label class="checkbox-container">
+                        <input type="checkbox" id="filterPersonal" checked>
+                        <span class="checkmark"></span>
+                        Personal
+                    </label>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+                <!-- Help Center Module -->
+                <section class="help-center" id="helpCenter">
+                    <div class="module-header">
+                        <div class="header-content">
+                            <div class="header-icon">
+                                <i class="fas fa-question-circle"></i>
+                            </div>
+                            <div>
+                                <h2>Help Center</h2>
+                                <p>Get support and learn how to use StudyAtrium</p>
+                            </div>
+                        </div>
+                        <div class="header-actions">
+                            <button class="btn btn-blue" id="contactSupportBtn">
+                                <i class="fas fa-headset"></i>
+                                Contact Support
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="help-grid">
+                        <div class="help-category" id="faqHelp">
+                            <div class="help-icon">
+                                <i class="fas fa-question-circle"></i>
+                            </div>
+                            <h3>FAQs & Guides</h3>
+                            <p>Find answers to common questions about using StudyAtrium features and tools.</p>
+                            <div class="help-content" style="display: none;">
+                                <div class="faq-list">
+                                    <div class="faq-item">
+                                        <h4>How do I join a class?</h4>
+                                        <p>Navigate to "My Classes" section and click the "Join Class" button. Enter the class code provided by your teacher.</p>
+                                    </div>
+                                    <div class="faq-item">
+                                        <h4>How do I submit an assignment?</h4>
+                                        <p>Go to the Assignments section, select the assignment, and click "Submit Work". You can upload files up to 100MB.</p>
+                                    </div>
+                                    <div class="faq-item">
+                                        <h4>Can I access StudyAtrium on mobile?</h4>
+                                        <p>Yes! StudyAtrium is fully responsive and works on all devices. You can also download our mobile app from the app store.</p>
+                                    </div>
+                                    <div class="faq-item">
+                                        <h4>How do I reset my password?</h4>
+                                        <p>Click "Forgot Password" on the login page. We'll send a reset link to your registered email address.</p>
+                                    </div>
+                                </div>
+                                <button class="btn btn-outline" id="closeFaqBtn">
+                                    Close FAQs
+                                </button>
+                            </div>
+                            <button class="btn btn-outline" id="browseFaqsBtn">
+                                Browse FAQs
+                            </button>
+                        </div>
+                        
+                        <div class="help-category" id="liveHelp">
+                            <div class="help-icon">
+                                <i class="fas fa-comments"></i>
+                            </div>
+                            <h3>Live Support</h3>
+                            <p>Chat with our support team in real-time for immediate help and guidance.</p>
+                            <div class="help-content" style="display: none;">
+                                <div class="chat-interface">
+                                    <div class="chat-header">
+                                        <h4>Live Support Chat</h4>
+                                        <span class="status-dot online"></span>
+                                        <span class="status-text">Online</span>
+                                    </div>
+                                    <div class="chat-messages" id="chatMessages">
+                                        <div class="message support">
+                                            <div class="message-content">
+                                                <strong>Support Agent:</strong> Hello! How can I help you today?
+                                            </div>
+                                            <div class="message-time">Just now</div>
+                                        </div>
+                                    </div>
+                                    <div class="chat-input">
+                                        <input type="text" id="chatInput" placeholder="Type your message...">
+                                        <button class="btn btn-teal" id="sendChatBtn">
+                                            <i class="fas fa-paper-plane"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                <button class="btn btn-outline" id="closeChatBtn">
+                                    End Chat
+                                </button>
+                            </div>
+                            <button class="btn btn-outline" id="startChatBtn">
+                                Start Chat
+                            </button>
+                        </div>
+                        
+                        <div class="help-category" id="contactHelp">
+                            <div class="help-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <h3>Contact Us</h3>
+                            <p>Send us an email and we'll respond within 24 hours with detailed assistance.</p>
+                            <div class="help-content" style="display: none;">
+                                <form id="contactForm">
+                                    <div class="form-group">
+                                        <label for="contactName">Your Name</label>
+                                        <input type="text" id="contactName" placeholder="Enter your name" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="contactEmail">Email Address</label>
+                                        <input type="email" id="contactEmail" placeholder="you@example.com" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="contactSubject">Subject</label>
+                                        <input type="text" id="contactSubject" placeholder="What is this regarding?" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="contactMessage">Message</label>
+                                        <textarea id="contactMessage" rows="4" placeholder="Describe your issue or question..." required></textarea>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="checkbox-container">
+                                            <input type="checkbox" id="contactCopy" checked>
+                                            <span class="checkmark"></span>
+                                            Send me a copy of this message
+                                        </label>
+                                    </div>
+                                    <button type="submit" class="btn btn-teal">
+                                        <i class="fas fa-paper-plane"></i>
+                                        Send Message
+                                    </button>
+                                </form>
+                                <button class="btn btn-outline" id="closeContactBtn">
+                                    Cancel
+                                </button>
+                            </div>
+                            <button class="btn btn-outline" id="sendEmailBtn">
+                                Send Email
+                            </button>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Footer -->
+            <footer class="footer">
+                <div class="footer-content">
+                    <div class="footer-brand">
+                        <a href="#home" class="footer-logo">
+                            <div class="logo-circle">
+                                <i class="fas fa-graduation-cap"></i>
+                            </div>
+                            <span>StudyAtrium</span>
+                        </a>
+                        <p class="footer-description">
+                            An interactive learning platform universally designed for all students, teachers, and families.
+                        </p>
+                        <div class="footer-social">
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-facebook"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                            <a href="#"><i class="fab fa-linkedin"></i></a>
+                            <a href="#"><i class="fab fa-youtube"></i></a>
+                        </div>
+                    </div>
+                    
+                    <div class="footer-links">
+                        <div class="footer-column">
+                            <h4>Platform</h4>
+                            <a href="#teacherHub">Teacher Hub</a>
+                            <a href="#studentHub">Student Hub</a>
+                            <a href="#library">E-Library</a>
+                            <a href="#calendar">Calendar</a>
+                            <a href="#assignments">Assignments</a>
+                            <a href="#results">Results</a>
+                        </div>
+                        
+                        <div class="footer-column">
+                            <h4>Resources</h4>
+                            <a href="#helpCenter">Help Center</a>
+                            <a href="#blog">Blog</a>
+                            <a href="#webinars">Webinars</a>
+                            <a href="#templates">Templates</a>
+                            <a href="#community">Community</a>
+                        </div>
+                        
+                        <div class="footer-column">
+                            <h4>Company</h4>
+                            <a href="#about">About Us</a>
+                            <a href="#careers">Careers</a>
+                            <a href="#press">Press</a>
+                            <a href="#contact">Contact</a>
+                            <a href="#partners">Partners</a>
+                        </div>
+                        
+                        <div class="footer-column">
+                            <h4>Legal</h4>
+                            <a href="#privacy">Privacy Policy</a>
+                            <a href="#terms">Terms of Service</a>
+                            <a href="#cookies">Cookie Policy</a>
+                            <a href="#gdpr">GDPR</a>
+                                            <a href="#accessibility">Accessibility</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="footer-bottom">
+                    <p>&copy; 2026 StudyAtrium. All rights reserved. Making education accessible for everyone.</p>
+                    <div class="footer-bottom-links">
+                        <a href="#sitemap">Sitemap</a>
+                        <a href="#privacy">Privacy</a>
+                        <a href="#terms">Terms</a>
+                        <a href="#security">Security</a>
+                    </div>
+                </div>
+            </footer>
+        </main>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="successToast">
+        <div class="toast-icon">
+            <i class="fas fa-check"></i>
+        </div>
+        <div class="toast-content">
+            <h4>Success!</h4>
+            <p id="toastMessage">Action completed successfully.</p>
+        </div>
+        <button class="toast-close">&times;</button>
+    </div>
+
+    <!-- Modals -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Welcome Back</h2>
+                <button class="modal-close" id="closeLoginModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" placeholder="you@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" placeholder="••••••••" required>
+                        <div class="password-toggle">
+                            <i class="fas fa-eye" id="togglePassword"></i>
+                        </div>
+                    </div>
+                    <div class="form-options">
+                        <label class="checkbox-container">
+                            <input type="checkbox" id="rememberMe">
+                            <span class="checkmark"></span>
+                            Remember me
+                        </label>
+                        <a href="#forgotPassword" class="forgot-password">Forgot Password?</a>
+                    </div>
+                    <button type="submit" class="btn btn-teal w-100">Sign In</button>
+                </form>
+                <div class="modal-divider">
+                    <span>Or continue with</span>
+                </div>
+                <div class="social-login">
+                    <button class="btn-social google">
+                        <i class="fab fa-google"></i> Google
+                    </button>
+                    <button class="btn-social microsoft">
+                        <i class="fab fa-microsoft"></i> Microsoft
+                    </button>
+                </div>
+                <div class="modal-footer">
+                    <p>Don't have an account? <a href="#signup" id="signupLink">Sign up now</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
